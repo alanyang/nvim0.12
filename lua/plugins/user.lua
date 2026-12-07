@@ -205,10 +205,21 @@ return {
     "saghen/blink.cmp",
     version = "*",
     event = { "InsertEnter", "CmdlineEnter" },
+    build = "cargo build --release",
     opts = {
       keymap = {
         preset = "default",
         ["<CR>"] = { "accept", "fallback" },
+      },
+
+      fuzzy = {
+        -- 不要写 implementation = "rust"，否则加载失败会直接报错
+        implementation = "prefer_rust_with_warning",
+        -- 原 fuzzy.rust.library_path 删掉，路径是固定的
+        prebuilt_binaries = {
+          download = false, -- 手动编译，禁止联网下载
+          ignore_version_mismatch = true, -- 顺手兜底：sha 失配时不会因此报错
+        },
       },
 
       appearance = {
