@@ -1,5 +1,3 @@
-if true then return {} end -- WARN: REMOVE THIS LINE TO ACTIVATE THIS FILE
-
 -- Customize Treesitter
 -- --------------------
 -- Treesitter customizations are handled with AstroCore
@@ -17,6 +15,24 @@ return {
       ensure_installed = {
         "lua",
         "vim",
+        "typescript",
+        "javascript",
+        "python",
+        "rust",
+        "tsx",
+        "json",
+        "go",
+        "markdown",
+        "markdown_inline",
+        "jsdoc",
+        "bash",
+        "css",
+        "html",
+        "regex",
+        "yaml",
+        "toml",
+        "c",
+        "cpp",
         -- add more arguments for adding more treesitter parsers
       },
     },
